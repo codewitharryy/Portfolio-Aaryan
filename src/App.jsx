@@ -1,47 +1,55 @@
-import { useLayoutEffect } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
-import ScrollProgress from './components/ScrollProgress'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import About from './components/About'
-import Skills from './components/Skills'
-import Experience from './components/Experience'
 import Projects from './components/projects'
-import Education from './components/Education'
+import About from './components/About'
+import Experience from './components/Experience'
 import Contact from './components/Contact'
-import Footer from './components/Footer'
 
 gsap.registerPlugin(ScrollTrigger)
 
 export default function App() {
-  useLayoutEffect(() => {
-    // Recalculate trigger positions after fonts / images settle
-    const t = setTimeout(() => ScrollTrigger.refresh(), 400)
-    const onLoad = () => ScrollTrigger.refresh()
+  const page = useRef(null)
 
-    window.addEventListener('load', onLoad)
-    return () => {
-      clearTimeout(t)
-      window.removeEventListener('load', onLoad)
-    }
+  useLayoutEffect(() => {
+    const motion = gsap.matchMedia()
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      gsap.from('[data-intro]', {
+        y: 28, opacity: 0, duration: 0.85, stagger: 0.1, ease: 'power3.out',
+      })
+      gsap.utils.toArray('[data-reveal]').forEach((element) => {
+        gsap.from(element, {
+          y: 35,
+          duration: 0.85,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: element, start: 'top 95%', once: true },
+        })
+      })
+
+      const portrait = page.current.querySelector('.portrait-orbit')
+      gsap.to(portrait, {
+        yPercent: 9,
+        ease: 'none',
+        scrollTrigger: { trigger: '#home', start: 'top top', end: 'bottom top', scrub: true },
+      })
+    }, page)
+    return () => motion.revert()
   }, [])
 
   return (
-    <>
-      <ScrollProgress />
+    <div ref={page}>
+      <a className="skip-link" href="#main">Skip to content</a>
       <Navbar />
-      <main>
+      <main id="main">
         <Hero />
-        <About />
-        <Skills />
-        <Experience />
         <Projects />
-        <Education />
+        <About />
+        <Experience />
         <Contact />
       </main>
-      <Footer />
-    </>
+    </div>
   )
 }

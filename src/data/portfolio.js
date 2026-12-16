@@ -4,33 +4,15 @@
 
 export const profile = {
   name: 'Aaryan Awasthi',
-  initials: 'AA',
   role: 'Software Engineer · AI Engineer',
   location: 'Bhopal, India',
   email: 'aaryanawasthi444@gmail.com',
   phone: '+91 72472 19355',
 
-  // Hero headline — split into 3 animated lines
-  headline: {
-    line1: "Hi, I'm",
-    line2: 'Aaryan Awasthi',
-    line3: 'I engineer software with AI.',
-  },
-
-  heroText:
-    'Software Engineer with a strong foundation in computer science, full-stack development, and AI. I build scalable software systems and leverage AI, LLMs, and modern AI engineering techniques to solve real-world problems effectively.',
-
-  // Files in /public — ALWAYS use absolute paths starting with "/"
+  heroText: 'I build web applications and AI systems for knowledge retrieval, workflow automation, and predictive analytics.',
   image: '/profile.jpg',
   resumeUrl: '/resume_epam.pdf',
   resumeFileName: 'Aaryan-Awasthi-Resume.pdf',
-
-  // Inline SVG fallback if profile.jpg is missing
-  imageFallback:
-    'data:image/svg+xml;charset=utf-8,' +
-    encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Aaryan Awasthi initials"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect width="600" height="600" fill="#12121c"/><text x="50%" y="53%" font-family="Sora, sans-serif" font-size="190" font-weight="700" fill="url(#g)" text-anchor="middle" dominant-baseline="middle">AA</text></svg>`
-    ),
 }
 
 export const about = {
@@ -40,9 +22,7 @@ export const about = {
   ],
   facts: [
     { label: 'Experience', value: '1+ years' },
-    { label: 'Location', value: 'Bhopal, India' },
     { label: 'Availability', value: 'Open to full-time' },
-    { label: 'Focus', value: 'Software Engineering · AI · RAG' },
   ],
   stats: [
     { value: '350+', label: 'DSA Problems Solved' },
@@ -69,22 +49,6 @@ export const skillGroups = [
     category: 'Core CS',
     items: ['Data Structures', 'Algorithms', 'OOP', 'DBMS', 'Problem Solving', 'System Design'],
   },
-]
-
-// Scrolling marquee row
-export const marqueeItems = [
-  'React',
-  'TypeScript',
-  'Node.js',
-  'Next.js',
-  'MongoDB',
-  'MSSQL',
-  'Docker',
-  'AWS',
-  'Socket.IO',
-  'Tailwind',
-  'C++',
-  'AI',
 ]
 
 /* ---------- Work experience ---------- */
@@ -130,7 +94,12 @@ export const experience = [
 /* ---------- Projects ---------- */
 export const projects = [
   {
+    slug: 'nexus',
+    name: 'NEXUS.AI',
     title: 'Enterprise RAG Knowledge Platform',
+    category: 'Retrieval-augmented generation',
+    flow: ['Documents', 'Retrieval', 'Answer'],
+    summary: 'An AI search interface for querying organizational knowledge.',
     description:
       'AI-powered enterprise knowledge platform built around Retrieval-Augmented Generation (RAG), enabling users to retrieve relevant contextual information and interact with organizational knowledge through an intelligent interface.',
     tags: ['AI', 'RAG', 'LLM', 'Vector Search', 'React', 'Node.js'],
@@ -138,15 +107,24 @@ export const projects = [
     live: '',
   },
   {
+    slug: 'pulse',
+    name: 'Predictive Pulse',
     title: 'Predictive Pulse Analyzer',
+    category: 'Machine learning',
+    summary: 'Exploring blood pressure and health data with predictive models.',
     description:
       'Machine learning-based health analytics project designed to analyze blood pressure and related health parameters to generate predictive insights and support data-driven health monitoring.',
     tags: ['Python', 'Machine Learning', 'Data Analysis', 'AI'],
     link: 'https://github.com/codewitharryy/Predictive-Pulse-Harnessing-for-Blood-Pressure-Analysis',
     live: '',
   },
-   {
+  {
+    slug: 'subzero',
+    name: 'SubZero',
     title: 'SubZero — AI Subscription Negotiator',
+    category: 'Agentic AI',
+    flow: ['Discover', 'Review', 'Act'],
+    summary: 'A multi-agent workflow for managing recurring subscriptions.',
     description:
       'An agentic AI system that autonomously finds, negotiates, and cancels forgotten subscriptions. Built with multi-agent orchestration (LangGraph), strict financial guardrails, PII masking, prompt injection defense, and human-in-the-loop escalation for high-risk actions.',
     tags: ['Python', 'LangGraph', 'OpenAI', 'FastAPI', 'MCP', 'Streamlit', 'SQLite'],

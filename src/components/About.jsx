@@ -1,52 +1,34 @@
-import { about, profile } from '../data/portfolio'
-import useReveal from '../hooks/useReveal'
+import { about, profile, skillGroups } from '../data/portfolio'
 
 export default function About() {
-  const scope = useReveal({ selector: '.reveal', stagger: 0.1 })
-
   return (
-    <section id="about" className="section" ref={scope}>
-      <div className="container">
-        <header className="section__head">
-          <span className="eyebrow">01 — About</span>
-          <h2 className="section__title">
-            A developer who cares about the <em>details</em>
-          </h2>
-        </header>
-
-        <div className="about">
-          <div className="about__body reveal">
-            {about.paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-
-            <div className="about__facts">
-              {about.facts.map((f) => (
-                <div key={f.label} className="fact">
-                  <span className="fact__label">{f.label}</span>
-                  <span className="fact__value">{f.value}</span>
-                </div>
-              ))}
-            </div>
-
-            <a
-              className="btn btn--ghost"
-              href={profile.resumeUrl}
-              download={profile.resumeFileName}
-            >
-              View my resume
-            </a>
-          </div>
-
-          <aside className="about__stats reveal">
-            {about.stats.map((s) => (
-              <div key={s.label} className="statCard">
-                <span className="statCard__value">{s.value}</span>
-                <span className="statCard__label">{s.label}</span>
-              </div>
-            ))}
-          </aside>
+    <section id="about" className="about-section section" aria-labelledby="about-title">
+      <div className="shell about-grid">
+        <div data-reveal>
+          <p className="type-small section-label">About</p>
+          <h2 id="about-title">Engineering<br />approach<span className="heading-dot">.</span></h2>
         </div>
+        <div className="about-copy" data-reveal>
+          {about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          <p className="type-small about-location">{profile.location}
+            {about.facts.map(({ label, value }) => (
+              <span className="about-fact" key={label}><span aria-hidden="true"> / </span>{value}{label === 'Experience' ? ' experience' : ''}</span>
+            ))}</p>
+        </div>
+        <dl className="stats" data-reveal>
+          {about.stats.map(({ value, label }) => (
+            <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+      </div>
+      <div id="skills" className="shell skills-grid" data-reveal>
+        <h3 className="type-small">Toolkit</h3>
+        {skillGroups.map(({ category, items }) => (
+          <div key={category}>
+            <h4>{category}</h4>
+            <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+          </div>
+        ))}
       </div>
     </section>
   )

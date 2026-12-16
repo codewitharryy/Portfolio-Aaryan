@@ -1,47 +1,42 @@
-import { experience } from '../data/portfolio'
-import useReveal from '../hooks/useReveal'
+import { education, experience } from '../data/portfolio'
 
 export default function Experience() {
-  const scope = useReveal({ selector: '.timeline__item', y: 56, stagger: 0.16 })
-
   return (
-    <section id="experience" className="section" ref={scope}>
-      <div className="container">
-        <header className="section__head">
-          <span className="eyebrow">03 — Experience</span>
-          <h2 className="section__title">
-            Where I’ve <em>shipped</em> things
-          </h2>
-        </header>
-
-        <div className="timeline">
-          {experience.map((job, i) => (
-            <article className="timeline__item" key={`${job.company}-${i}`}>
-              <span className="timeline__dot" aria-hidden="true" />
-              <div className="timeline__card">
-                <div className="timeline__top">
-                  <h3 className="timeline__role">{job.role}</h3>
-                  <span className="timeline__period">{job.period}</span>
-                </div>
-                <p className="timeline__company">
-                  {job.company} <span>· {job.location}</span>
-                </p>
-                <ul className="timeline__points">
-                  {job.points.map((p, k) => (
-                    <li key={k}>{p}</li>
-                  ))}
-                </ul>
-                <ul className="chips chips--sm">
-                  {job.stack.map((s) => (
-                    <li className="chip" key={s}>
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ))}
+    <section id="experience" className="section shell experience-section" aria-labelledby="experience-title">
+      <header className="section-heading" data-reveal>
+        <div>
+          <p className="type-small section-label">Career</p>
+          <h2 id="experience-title">Experience<span className="heading-dot">.</span></h2>
         </div>
+      </header>
+      <div className="experience-list" data-reveal>
+        {experience.map(({ company, role, period, location, points, stack }, index) => (
+          <details key={company} open={index === 0}>
+            <summary>
+              <span className="experience-period type-small">{period}</span>
+              <span className="experience-name"><strong>{company}</strong><span>{role}</span></span>
+              <span className="experience-toggle" aria-hidden="true" />
+            </summary>
+            <div className="experience-body">
+              <p className="type-small">{location}</p>
+              <ul className="experience-points">{points.map((point) => <li key={point}>{point}</li>)}</ul>
+              <ul className="tags">{stack.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+            </div>
+          </details>
+        ))}
+      </div>
+      <div className="education" id="education" data-reveal>
+        <h3 className="type-small">Education</h3>
+        <ul>
+          {education.map(({ title, org, period, detail }) => (
+            <li key={title}>
+              <p className="type-small">{period}</p>
+              <h4>{title}</h4>
+              <p>{org}</p>
+              <p>{detail}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

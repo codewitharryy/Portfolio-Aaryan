@@ -1,56 +1,30 @@
 import { profile, socials } from '../data/portfolio'
-import useReveal from '../hooks/useReveal'
-import Icon from './Icon'
 
 export default function Contact() {
-  const scope = useReveal({ selector: '.reveal', y: 40, stagger: 0.09 })
-
   return (
-    <section id="contact" className="section section--alt" ref={scope}>
-      <div className="container">
-        <header className="section__head section__head--center">
-          <span className="eyebrow">06 — Contact</span>
-          <h2 className="section__title">
-            Let’s build something <em>great</em>
-          </h2>
-          <p className="section__sub reveal">
-            I’m currently open to full-time roles and freelance work. Drop a
-            message — I usually reply within a day.
-          </p>
-        </header>
-
-        <div className="contact__cta reveal">
-          <a
-            className="btn btn--primary btn--lg"
-            href={`mailto:${profile.email}?subject=Let's%20work%20together`}
-          >
-            <Icon name="mail" size={18} />
-            {profile.email}
-          </a>
-          <a className="btn btn--ghost btn--lg" href={`tel:${profile.phone}`}>
-            {profile.phone}
-          </a>
+    <footer id="contact" className="contact" aria-labelledby="contact-title">
+      <div className="shell">
+        <div className="contact-main">
+          <div>
+            <p className="type-small section-label">Contact</p>
+            <h2 id="contact-title">Let’s work<br />together<span>.</span></h2>
+          </div>
+          <div className="contact-links">
+            <p>I’m open to full-time roles and freelance projects.</p>
+            <a className="button button-dark" href={`mailto:${profile.email}`}>Email me <span className="arrow arrow-up-right" aria-hidden="true" /></a>
+            <a className="text-link" href={`tel:${profile.phone.replaceAll(' ', '')}`}>{profile.phone} <span className="arrow arrow-up-right" aria-hidden="true" /></a>
+          </div>
         </div>
-
-        <ul className="socialGrid">
-          {socials.map((s) => (
-            <li key={s.name} className="reveal">
-              <a
-                className="socialCard"
-                href={s.url}
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                <span className="socialCard__icon">
-                  <Icon name={s.icon} size={20} />
-                </span>
-                <span className="socialCard__name">{s.name}</span>
-                <span className="socialCard__arrow">↗</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="footer-row">
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <ul aria-label="Social links">
+            {socials.filter(({ icon }) => icon !== 'mail').map(({ name, url }) => (
+              <li key={name}><a href={url} target="_blank" rel="noreferrer">{name} <span className="arrow arrow-up-right" aria-hidden="true" /></a></li>
+            ))}
+          </ul>
+          <a href="#home">Back to top <span className="arrow arrow-up" aria-hidden="true" /></a>
+        </div>
       </div>
-    </section>
+    </footer>
   )
 }
